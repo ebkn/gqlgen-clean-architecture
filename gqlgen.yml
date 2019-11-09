@@ -1,0 +1,19 @@
+---
+schema:
+  - "schemas/*.graphql"
+
+exec:
+  filename: generated/generated.go
+  package: generated
+
+model:
+  filename: model/generated.go
+  package: model
+
+resolver:
+  filename: resolver/resolver.go
+  type: Resolver
+
+models:
+  User:
+    model: gqlgen-clean-architecture/model.User
