@@ -19,7 +19,7 @@ func main() {
 	e.POST("/graphql", func(c echo.Context) error {
 		gqlconfig := generated.Config{}
 
-		resolver := &resolver.Resolver{}
+		resolver := resolver.NewResolver()
 		gqlconfig.Resolvers = resolver
 
 		h := handler.GraphQL(generated.NewExecutableSchema(gqlconfig))
@@ -29,5 +29,5 @@ func main() {
 
 	e.Logger.SetLevel(elog.INFO)
 	e.HideBanner = true
-	e.Logger.Fatal(e.Start(":3000"))
+	e.Logger.Fatal(e.Start(":3001"))
 }
